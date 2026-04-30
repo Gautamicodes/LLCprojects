@@ -1,39 +1,66 @@
 <!--
 Generated with assistance from GitHub Copilot.
-Base structure was AI-assisted, then manually enhanced with:
-- Multi-currency support (10+ currencies)
-- Conversion history using localStorage
-- Favourite currency pair feature
-- File-based exchange rate update system
-- Improved UI and validation logic
+Enhanced with advanced features like history tracking, favorites,
+file-based rate updates, theme toggle, export functionality, and search.
 -->
-<!DOCTYPE html>
+
+
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <title>Currency Converter</title>
+    <title>Advanced Currency Converter</title>
     <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet">
 </head>
+
 <body>
 
 <div class="container">
+
     <h2>💱 Currency Converter</h2>
 
-    <input type="number" id="amount" placeholder="Enter Amount">
+    <!-- Input Section -->
+    <div class="section">
+        <input type="number" id="amount" placeholder="Enter amount">
 
-    <div class="dropdowns">
         <select id="fromCurrency"></select>
-        <span>➡️</span>
         <select id="toCurrency"></select>
+
+        <button onclick="convertCurrency()">Convert</button>
+        <button onclick="multiConvert()">Convert to Multiple</button>
+        <button onclick="swapCurrencies()">🔁 Swap</button>
     </div>
 
-    <button onclick="convertCurrency()">Convert</button>
+    <!-- Result -->
+    <div class="section result-box">
+        <p id="result"></p>
+        <div id="multiResult"></div>
+    </div>
 
-    <h3 id="result"></h3>
+    <!-- Favorites -->
+    <div class="section">
+        <button onclick="saveFavorite()">⭐ Add Favorite</button>
+        <ul id="favorites"></ul>
+    </div>
 
-    <h4>📜 Conversion History</h4>
-    <ul id="history"></ul>
+    <!-- File Upload -->
+    <div class="section">
+        <input type="file" id="fileInput" accept=".json">
+        <button onclick="loadRates()">📂 Upload Rates</button>
+    </div>
+
+    <!-- History -->
+    <div class="section">
+        <button onclick="sortHistory()">🔄 Sort History</button>
+        <button onclick="exportHistory()">📥 Export</button>
+        <button onclick="clearHistory()">🧹 Clear</button>
+        <ul id="history"></ul>
+    </div>
+
 </div>
+
+<div id="toast" class="toast"></div>
 
 <script src="script.js"></script>
 </body>
