@@ -1,0 +1,40 @@
+<!--
+Generated with assistance from GitHub Copilot.
+Base structure was AI-assisted, then manually enhanced with:
+- Multi-currency support (10+ currencies)
+- Conversion history using localStorage
+- Favourite currency pair feature
+- File-based exchange rate update system
+- Improved UI and validation logic
+-->
+<!DOCTYPE html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Currency Converter</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+    <h2>💱 Currency Converter</h2>
+
+    <input type="number" id="amount" placeholder="Enter Amount">
+
+    <div class="dropdowns">
+        <select id="fromCurrency"></select>
+        <span>➡️</span>
+        <select id="toCurrency"></select>
+    </div>
+
+    <button onclick="convertCurrency()">Convert</button>
+
+    <h3 id="result"></h3>
+
+    <h4>📜 Conversion History</h4>
+    <ul id="history"></ul>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
